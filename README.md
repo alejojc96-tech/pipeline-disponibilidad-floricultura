@@ -47,7 +47,9 @@ Este proyecto construye un flujo de datos de extremo a extremo (*end-to-end*) qu
 
 2. **Gestión de archivos:** Los archivos diarios se organizan en SharePoint/OneDrive manteniendo trazabilidad por fecha.
 
-3. **Cálculo operativo:** Excel con Power Query permite consultar y transformar los datos para calcular volumen de las cajas en pies cúbicos (sistema de medida usado en el transporte interno de EE.UU.), estimaciones de flete (ruta Miami–Nueva York), costo por tallo en destino (Nueva York) y márgenes brutos en el día a día.
+3. **Cálculo operativo (`01_disponibilidades_limpieza.pq`):** Excel con Power Query ingesta el CSV más reciente (o el de la fecha indicada en `tbl_Parametros`), cruza dimensiones desde `tbl_BoxDimensions` y calcula volumen en pies cúbicos, estimaciones de flete (ruta Miami–Nueva York), *landed cost* por tallo y precios de venta según `GPM_Objetivo`.
+
+4. **Salida comercial (`02_price_list_salida.pq`/ `4_PriceList`):** Filtra registros con precio válido (`Precio_NY_Tallo > 0`), oculta campos internos de costos y márgenes (`costo_finca_tallo`, `Costo_Landed_Tallo`, `Ganancia_Caja_USD`) y renombra las columnas para generar la lista de precios lista para uso comercial.
 
 ## Fase 2: Historial y Analítica en PostgreSQL
 
@@ -73,12 +75,14 @@ Este proyecto construye un flujo de datos de extremo a extremo (*end-to-end*) qu
 
 - **README.md:** Visión general del proyecto, arquitectura del flujo, reglas de calidad y guía de navegación.
 
-- * **power_query/01_disponibilidades_limpieza.pq:**: Consulta en lenguaje M para ingesta de CSV diarios desde SharePoint, lectura de parámetros, cruce con dimensiones de caja (tbl_BoxDimensions) y cálculo de logística, *landed cost* y precios de venta (MIA / NY).
+- **power_query/01_disponibilidades_limpieza.pq:** Consulta en lenguaje M para ingesta de CSV diarios desde SharePoint, lectura de parámetros, cruce con dimensiones de caja (`tbl_BoxDimensions`) y cálculo de logística, *landed cost* y precios de venta (MIA / NY).
 
-- **sql/01_ddl_tablas.sql:** Definición de tablas (stg_disponibilidades, hechos_disponibilidades, dim_finca_caja).
+- **power_query/02_price_list_salida.pq:** Capa de salida comercial (`4_PriceList`) que filtra precios válidos, oculta costos/márgenes internos y renombra columnas.
+
+- **sql/01_ddl_tablas.sql:** Definición de tablas (`stg_disponibilidades`, `hechos_disponibilidades`, `dim_finca_caja`).
 
 - **sql/02_etl_staging_a_hechos.sql:** Carga desde staging, normalización (UPPER/TRIM) y tratamiento de nulos.
 
 - **sql/03_variacion_precios_diaria.sql:** Consolidación por producto y día, y cálculo de variaciones históricas con LAG().
 
-- **sql/04_landed_cost_y_margen.sql:** Cruce con dim_finca_caja (JOIN) para cubicaje, flete y landed cost.
+- **sql/04_landed_cost_y_margen.sql:** Cruce con `dim_finca_caja` (JOIN) para cubicaje, flete y landed cost.
