@@ -73,6 +73,8 @@ Este proyecto construye un flujo de datos de extremo a extremo (*end-to-end*) qu
 
 - **README.md:** Visión general del proyecto, arquitectura del flujo, reglas de calidad y guía de navegación.
 
+- * **power_query/01_disponibilidades_limpieza.pq:**: Consulta en lenguaje M para ingesta de CSV diarios desde SharePoint, lectura de parámetros, cruce con dimensiones de caja (tbl_BoxDimensions) y cálculo de logística, *landed cost* y precios de venta (MIA / NY).
+
 - **sql/01_ddl_tablas.sql:** Definición de tablas (stg_disponibilidades, hechos_disponibilidades, dim_finca_caja).
 
 - **sql/02_etl_staging_a_hechos.sql:** Carga desde staging, normalización (UPPER/TRIM) y tratamiento de nulos.
