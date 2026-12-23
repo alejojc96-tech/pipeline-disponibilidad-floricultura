@@ -75,6 +75,8 @@ Este proyecto construye un flujo de datos de extremo a extremo (*end-to-end*) qu
 
 - **README.md:** Visión general del proyecto, arquitectura del flujo, reglas de calidad y guía de navegación.
 
+- **docs/excel_configuracion.md:** Contrato de entradas de configuración (`tbl_Parametros` y `tbl_BoxDimensions`) usadas por Power Query, sin valores sensibles.
+
 - **power_query/01_disponibilidades_limpieza.pq:** Consulta en lenguaje M para ingesta de CSV diarios desde SharePoint, lectura de parámetros, cruce con dimensiones de caja (`tbl_BoxDimensions`) y cálculo de logística, *landed cost* y precios de venta (MIA / NY).
 
 - **power_query/02_price_list_salida.pq:** Capa de salida comercial (`4_PriceList`) que filtra precios válidos, oculta costos/márgenes internos y renombra columnas.
